@@ -62,10 +62,16 @@ export default function FlappyBobs() {
     // Image Preloading
     const img = new Image();
     img.src = IMAGES.FLAPPY_CHAR;
-    img.crossOrigin = "Anonymous";
+    // Removing crossOrigin to prevent CORS blocking on some deployments
+    // img.crossOrigin = "Anonymous"; 
     img.onload = () => {
         birdImg.current = img;
         setImageLoaded(true);
+    };
+    img.onerror = (e) => {
+        console.error("Failed to load bird image:", e);
+        // Fallback to false so red box shows if image fails
+        setImageLoaded(false);
     };
 
     return () => window.removeEventListener('resize', updateSize);
@@ -375,8 +381,8 @@ export default function FlappyBobs() {
 
       {gameOver && (
         <div className="absolute inset-0 flex items-center justify-center bg-red-900/90 z-30">
-          <div className="text-center p-8 border-4 border-white bg-black transform rotate-2">
-            <h2 className="text-6xl font-black text-red-500 mb-2 slang-font">WASTED</h2>
+          <div className="text-center p-8 border-4 border-white bg-black transform rotate-2 mx-4">
+            <h2 className="text-4xl md:text-6xl font-black text-red-500 mb-2 slang-font leading-tight">MATERIAL NIKAL DIYA</h2>
             <p className="text-3xl text-yellow-400 mb-2 font-mono">SCORE: {score}</p>
             <p className="text-xl text-gray-400 mb-6 font-mono">BEST: {highScore}</p>
             <button 
